@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTOESCUELA JAVIER | Cornellà</title>
+<style>
+/* --- ESTILOS GENERALES --- */
+html { scroll-behavior: smooth; }
+body { margin:0; font-family:Arial,sans-serif; background:url("092fe6f6-4a55-494e-93e5-466171d9b65c.png") repeat; background-size:450px; color:#333; }
+body::before { content:""; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.85); z-index:-1; }
+nav { position:fixed; top:0; left:0; width:100%; background:#007bff; display:flex; justify-content:center; gap:20px; padding:15px; z-index:1000; }
+nav a { color:white; font-weight:bold; text-decoration:none; transition:0.3s; }
+nav a:hover { color:#ffd700; }
+/* HERO */
+.hero { height:65vh; background:url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d") no-repeat center/cover; display:flex; justify-content:center; align-items:center; text-align:center; color:white; position:relative; margin-top:60px; }
+.hero::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); }
+.hero-content { position:relative; z-index:2; }
+.hero h1 { font-size:3rem; font-weight:bold; text-transform:uppercase; margin-bottom:20px; text-shadow:3px 3px 10px rgba(0,0,0,0.6);}
+.hero p { font-size:1.5rem; margin:0; }
+.btn { background:linear-gradient(90deg,#007bff,#00aaff); color:white; padding:12px 25px; border-radius:10px; text-decoration:none; font-weight:bold; display:inline-block; margin-top:20px; transition:0.4s; box-shadow:0 5px 15px rgba(0,0,0,0.3); }
+.btn:hover { transform:translateY(-3px); box-shadow:0 10px 20px rgba(0,0,0,0.4); background: linear-gradient(90deg,#0056b3,#0077cc);}
+section { padding:60px 20px; max-width:1100px; margin:auto; }
+h2 { text-align:center; margin-bottom:30px; font-size:2rem; color:#007bff; text-transform:uppercase; }
+/* SOBRE NOSOTROS */
+.nosotros-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.nosotros-card { background:white; padding:25px; border-radius:12px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+.nosotros-card img { width:50px; margin-bottom:15px;}
+.nosotros-card h3 { margin:10px 0; color:#007bff;}
+/* VEHÍCULOS */
+.coches { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.coche-card { background:white; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); overflow:hidden; text-align:center; position:relative; cursor:pointer;}
+.coche-card img { width:100%; height:180px; object-fit:cover; transition: transform 0.3s;}
+.coche-card:hover img { transform: scale(1.05);}
+.coche-card .info { position:absolute; bottom:0; width:100%; background:rgba(0,0,0,0.6); color:white; padding:10px; opacity:0; transition:0.3s; }
+.coche-card:hover .info { opacity:1;}
+.coche-card h3 { margin:10px 0; color:#007bff; }
+/* CARRUSEL */
+.carrusel { position:relative; overflow:hidden; width:100%; max-width:800px; margin:auto;}
+.carrusel-inner { display:flex; transition:transform 0.6s ease-in-out; }
+.testimonio { min-width:100%; box-sizing:border-box; background:white; padding:30px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); text-align:center; }
+.testimonio img { width:80px; height:80px; border-radius:50%; margin-bottom:15px; }
+.testimonio h3 { margin:10px 0 5px; color:#007bff; }
+.testimonio p { font-style:italic; }
+.flecha { position:absolute; top:50%; transform:translateY(-50%); font-size:2rem; background:rgba(0,0,0,0.3); color:white; width:40px; height:40px; text-align:center; line-height:40px; border-radius:50%; cursor:pointer; z-index:10; }
+.flecha:hover { background:rgba(0,0,0,0.6);}
+.izquierda { left:10px;} .derecha { right:10px;}
+.puntos { text-align:center; margin-top:15px; }
+.punto { display:inline-block; width:12px; height:12px; border-radius:50%; background:#ccc; margin:0 5px; cursor:pointer; }
+.punto.activo { background:#007bff; }
+/* CONTACTO */
+.contacto { text-align:center; font-size:1.2rem; }
+.contacto a { display:inline-flex; align-items:center; gap:8px; margin:10px; color:#007bff; font-weight:bold; text-decoration:none; font-size:1.1rem; }
+.contacto img { width:24px; height:24px; }
+/* TESTS */
+details { margin:20px 0; background:white; padding:20px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+summary { font-size:1.3rem; font-weight:bold; cursor:pointer; color:#007bff;}
+.test label { display:block; margin:5px 0;}
+.test button { margin-top:10px; padding:8px 15px; background-color:#28a745; color:white; border:none; border-radius:5px; cursor:pointer; }
+.test button:hover { background-color:#218838; }
+.resultado { margin-top:10px; font-weight:bold; }
+/* WHATSAPP */
+.whatsapp-float { position:fixed; bottom:20px; right:20px; background:#25d366; color:white; border-radius:50%; width:60px; height:60px; display:flex; justify-content:center; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,0.2); text-decoration:none; font-size:30px; z-index:9999; }
+.whatsapp-float:hover { background:#1ebe5d;}
+footer { text-align:center; padding:20px; background:#333; color:white;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#vehiculos">Vehículos</a>
+  <a href="#testimonios">Opiniones</a>
+  <a href="#tests">Tests</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>AUTOESCUELA JAVIER</h1>
+    <p>47 años formando conductores en Cornellà 🚗</p>
+    <a href="#contacto" class="btn">Contáctanos</a>
+  </div>
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section id="nosotros">
+<h2>Sobre Nosotros</h2>
+<div class="nosotros-grid">
+  <div class="nosotros-card">
+    <img src="https://img.icons8.com/ios-filled/100/007bff/teacher.png" alt="Profesor">
+    <h3>Profesores titulados</h3>
+    <p>Un equipo de instructores experimentados que se adapta a cada alumno.</p>
+  </div>
+  <div class="nosotros-card">
+    <img src="https://img.icons8.com/ios-filled/100/007bff/car.png" alt="Vehículos">
+    <h3>Vehículos modernos</h3>
+    <p>Coches, motos y ciclomotores equipados con la última tecnología.</p>
+  </div>
+  <div class="nosotros-card">
+    <img src="https://img.icons8.com/ios-filled/100/007bff/clock.png" alt="Horario">
+    <h3>Horario flexible</h3>
+    <p>Prácticas: 7:00-22:00<br>Clases teóricas: 11:00-12:00 y 19:00-20:00</p>
+  </div>
+</div>
+</section>
+
+<!-- VEHÍCULOS -->
+<section id="vehiculos">
+<h2>Nuestros Vehículos</h2>
+<div class="coches">
+  <div class="coche-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Dacia_Sandero_2023_Rear_1.jpg" alt="Dacia Sandero">
+    <h3>Dacia Sandero</h3>
+    <div class="info">Económico y práctico, ideal para la ciudad.</div>
+  </div>
+  <div class="coche-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Renault_Clio_V_%282023%29_1X7A1577.jpg" alt="Renault Clio">
+    <h3>Renault Clio</h3>
+    <div class="info">Compacto y elegante, perfecto para cualquier ocasión.</div>
+  </div>
+</div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+<h2>Opiniones de Nuestros Alumnos</h2>
+<div class="carrusel">
+  <div class="carrusel-inner">
+    <div class="testimonio">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Alumno 1">
+      <h3>Juan P.</h3>
+      <p>Excelente autoescuela, los profesores muy atentos y pacientes.</p>
+    </div>
+    <div class="testimonio">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Alumno 2">
+      <h3>María S.</h3>
+      <p>Aprendí a conducir con confianza. Totalmente recomendable.</p>
+    </div>
+    <div class="testimonio">
+      <img src="https://randomuser.me/api/portraits/men/56.jpg" alt="Alumno 3">
+      <h3>Carlos M.</h3>
+      <p>Vehículos modernos y prácticas muy bien organizadas.</p>
+    </div>
+  </div>
+  <div class="flecha izquierda" onclick="moverCarrusel(-1)">&#10094;</div>
+  <div class="flecha derecha" onclick="moverCarrusel(1)">&#10095;</div>
+  <div class="puntos">
+    <span class="punto activo" onclick="irCarrusel(0)"></span>
+    <span class="punto" onclick="irCarrusel(1)"></span>
+    <span class="punto" onclick="irCarrusel(2)"></span>
+  </div>
+</div>
+</section>
+
+<!-- TESTS -->
+<section id="tests">
+<h2>Tests Online</h2>
+<details>
+  <summary>Test Coche</summary>
+  <div class="test">
+    <p>1. Velocidad máxima en ciudad</p>
+    <label><input type="radio" name="c1" value="0"> 30 km/h</label>
+    <label><input type="radio" name="c1" value="1"> 50 km/h</label>
+    <label><input type="radio" name="c1" value="2"> 90 km/h</label>
+    <button onclick="comprobarTest('coche')">Comprobar</button>
+    <p class="resultado" id="resultado-coche"></p>
+  </div>
+</details>
+
+<details>
+  <summary>Test Moto</summary>
+  <div class="test">
+    <p>1. Permiso necesario para moto A1</p>
+    <label><input type="radio" name="m1" value="0"> B</label>
+    <label><input type="radio" name="m1" value="1"> A1</label>
+    <label><input type="radio" name="m1" value="2"> AM</label>
+    <button onclick="comprobarTest('moto')">Comprobar</button>
+    <p class="resultado" id="resultado-moto"></p>
+  </div>
+</details>
+
+<details>
+  <summary>Test Ciclomotor</summary>
+  <div class="test">
+    <p>1. Velocidad máxima de un ciclomotor</p>
+    <label><input type="radio" name="cm1" value="0"> 25 km/h</label>
+    <label><input type="radio" name="cm1" value="1"> 45 km/h</label>
+    <label><input type="radio" name="cm1" value="2"> 60 km/h</label>
+    <button onclick="comprobarTest('ciclomotor')">Comprobar</button>
+    <p class="resultado" id="resultado-ciclomotor"></p>
+  </div>
+</details>
+
+<!-- CONTACTO -->
+<section id="contacto">
+<h2>Contacto</h2>
+<div class="contacto">
+  <p><strong>Oficina:</strong> L-V 10:00-13:00 y 16:00-20:00</p>
+  <p><strong>Prácticas:</strong> 7:00-22:00</p>
+  <p><strong>Clases teóricas:</strong> 11:00-12:00 y 19:00-20:00</p>
+  <br>
+  <a href="tel:933779057"><img src="https://img.icons8.com/ios-filled/50/007bff/phone.png"> 933 77 90 57</a>
+  <a href="mailto:Javier.autoescuela@gmail.com"><img src="https://img.icons8.com/ios-filled/50/007bff/new-post.png"> Javier.autoescuela@gmail.com</a>
+  <a href="https://maps.google.com?q=Autoescuela+Javier+Cornellà" target="_blank"><img src="https://img.icons8.com/ios-filled/50/007bff/marker.png"> Ver en Google Maps</a>
+</div>
+</section>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/34600000000" class="whatsapp-float" target="_blank">💬</a>
+
+<!-- FOOTER -->
+<footer>
+<p>&copy; 2025 Autoescuela Javier - Todos los derechos reservados</p>
+</footer>
+
+<script>
+// --- CARRUSEL ---
+let index = 0;
+const carruselInner = document.querySelector('.carrusel-inner');
+const puntos = document.querySelectorAll('.punto');
+
+function mostrarCarrusel() {
+  carruselInner.style.transform = `translateX(-${index*100}%)`;
+  puntos.forEach(p=>p.classList.remove('activo'));
+  puntos[index].classList.add('activo');
+}
+function moverCarrusel(dir) { index = (index + dir + puntos.length)%puntos.length; mostrarCarrusel();}
+function irCarrusel(i) { index = i; mostrarCarrusel();}
+setInterval(()=>{ index=(index+1)%puntos.length; mostrarCarrusel(); }, 5000);
+
+// --- TESTS ---
+function comprobarTest(tipo){
+  let correcta;
+  let resultado;
+  let r;
+  if(tipo==='coche'){ correcta=1; resultado=document.getElementById('resultado-coche'); r=document.querySelector("input[name='c1']:checked"); }
+  if(tipo==='moto'){ correcta=1; resultado=document.getElementById('resultado-moto'); r=document.querySelector("input[name='m1']:checked"); }
+  if(tipo==='ciclomotor'){ correcta=0; resultado=document.getElementById('resultado-ciclomotor'); r=document.querySelector("input[name='cm1']:checked"); }
+  if(r && parseInt(r.value)===correcta){ resultado.innerText="✅ Correcto";}
+  else{ resultado.innerText="❌ Incorrecto";}
+}
+</script>
+
+</body>
+</html>
